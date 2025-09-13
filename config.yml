@@ -1,0 +1,60 @@
+# Rasa Configuration for AI Health Chatbot
+version: "3.1"
+
+# Language Configuration
+language: en
+
+# NLP Pipeline
+pipeline:
+  # Language model for multilingual support
+  - name: SpacyNLP
+    model: "en_core_web_md"
+    case_sensitive: false
+  
+  # Tokenization
+  - name: SpacyTokenizer
+  
+  # Feature extraction
+  - name: SpacyFeaturizer
+    pooling: mean
+  
+  # Language detection for multilingual support
+  - name: LanguageModelFeaturizer
+    model_name: "bert-base-multilingual-cased"
+    model_weights: "rasa-bot"
+    
+  # Intent classification
+  - name: DIETClassifier
+    epochs: 100
+    constrain_similarities: true
+    model_confidence: linear_norm
+    
+  # Entity extraction
+  - name: EntitySynonymMapper
+  - name: ResponseSelector
+    epochs: 100
+    constrain_similarities: true
+    model_confidence: linear_norm
+
+# Core configuration for dialogue management
+policies:
+  - name: MemoizationPolicy
+  - name: RulePolicy
+    core_fallback_threshold: 0.3
+    core_fallback_action_name: "action_default_fallback"
+    enable_fallback_prediction: True
+  - name: UnexpecTEDIntentPolicy
+    max_history: 5
+    epochs: 100
+  - name: TEDPolicy
+    max_history: 5
+    epochs: 100
+    constrain_similarities: true
+
+# Assistant configuration
+assistant_id: health_chatbot_odisha
+
+# Session configuration
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

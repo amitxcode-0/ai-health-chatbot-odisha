@@ -1,0 +1,136 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.envrc
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Database
+*.db
+*.sqlite3
+*.sqlite
+
+# ML Models and Data
+models/trained/*.pkl
+models/trained/*.joblib
+models/trained/*.h5
+models/trained/*.pb
+data/training/processed/
+data/health_db/sensitive/
+*.model
+
+# Rasa specific
+models/
+.rasa/
+
+# API Keys and Secrets
+config/secrets.yaml
+config/credentials.yml
+.secrets
+api_keys.json
+whatsapp_credentials.json
+sms_credentials.json
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# Temporary files
+tmp/
+temp/
+.tmp/
+
+# Jupyter Notebooks
+.ipynb_checkpoints
+*.ipynb
+
+# Spacy models
+spacy_models/
+
+# Redis dump
+dump.rdb
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# Government database credentials
+gov_db_config.json
+health_api_keys.env
+
+# Training artifacts
+tensorboard_logs/
+mlflow_runs/
+
+# Large files
+*.gz
+*.tar
+*.zip
+*.7z

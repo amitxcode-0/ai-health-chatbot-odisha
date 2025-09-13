@@ -1,0 +1,212 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hey
+    - hello
+    - hi
+    - hello there
+    - good morning
+    - good evening
+    - moin
+    - hey there
+    - let's go
+    - hey dude
+    - goodmorning
+    - goodevening
+    - good afternoon
+    - ନମସ୍କାର
+    - ନମସ୍ତେ
+    - हैलो
+    - नमस्ते
+    - सुप्रभात
+
+- intent: goodbye
+  examples: |
+    - cu
+    - good by
+    - cee you later
+    - good night
+    - bye
+    - goodbye
+    - have a nice day
+    - see you around
+    - bye bye
+    - see you later
+    - ବିଦାୟ
+    - ଶୁଭ ରାତ୍ରି
+    - अलविदा
+    - गुड नाइट
+
+- intent: affirm
+  examples: |
+    - yes
+    - y
+    - indeed
+    - of course
+    - that sounds good
+    - correct
+    - ହଁ
+    - ଠିକ
+    - हाँ
+    - जी हाँ
+
+- intent: deny
+  examples: |
+    - no
+    - n
+    - never
+    - I don't think so
+    - don't like that
+    - no way
+    - not really
+    - ନା
+    - ନାହିଁ
+    - नहीं
+    - ना
+
+- intent: ask_symptoms
+  examples: |
+    - I have a [fever](symptom)
+    - I'm feeling [nauseous](symptom)
+    - I have [headache](symptom)
+    - My [stomach](body_part) hurts
+    - I have [cough](symptom) and [cold](symptom)
+    - I'm experiencing [chest pain](symptom)
+    - My [throat](body_part) is sore
+    - I have [diarrhea](symptom)
+    - I'm feeling [dizzy](symptom)
+    - What should I do for [back pain](symptom)?
+    - ମୋର [ଜର](symptom) ହେଉଛି
+    - ମୁଁ [ମୁଣ୍ଡବିନ୍ଧା](symptom) ଅନୁଭବ କରୁଛି
+    - मुझे [बुखार](symptom) है
+    - मेरे [पेट](body_part) में दर्द है
+
+- intent: ask_disease_info
+  examples: |
+    - Tell me about [malaria](disease)
+    - What is [dengue](disease)?
+    - How to prevent [typhoid](disease)?
+    - Information about [diabetes](disease)
+    - Symptoms of [tuberculosis](disease)
+    - What causes [cholera](disease)?
+    - [COVID-19](disease) prevention
+    - [Hepatitis](disease) treatment
+    - ମଲେରିଆ ବିଷୟରେ କୁହ
+    - [ଡେଙ୍ଗୁ](disease) କଣ?
+    - [मलेरिया](disease) के बारे में बताओ
+    - [डेंगू](disease) क्या है?
+
+- intent: ask_vaccination
+  examples: |
+    - When should I get [COVID vaccine](vaccine_type)?
+    - [Hepatitis B](vaccine_type) vaccination schedule
+    - Where can I get [polio](vaccine_type) vaccine?
+    - Vaccination for [children](age)
+    - [Adult](age) vaccination schedule
+    - Side effects of [measles](vaccine_type) vaccine
+    - କୋଭିଡ ଟିକା କେବେ ନେବି?
+    - बच्चों का टीकाकरण कार्यक्रम
+    - [पोलियो](vaccine_type) का टीका कहाँ मिलेगा?
+
+- intent: ask_prevention
+  examples: |
+    - How to prevent [malaria](disease)?
+    - Prevention tips for [dengue](disease)
+    - How to stay safe from [COVID-19](disease)?
+    - Preventive measures for [cholera](disease)
+    - How to avoid [food poisoning](disease)?
+    - Water safety tips
+    - Hand hygiene practices
+    - ମଲେରିଆରୁ କିପରି ବଞ୍ଚିବେ?
+    - [डेंगू](disease) से कैसे बचें?
+    - साफ पानी कैसे पिएं?
+
+- intent: ask_outbreak_alerts
+  examples: |
+    - Any disease outbreaks in [Bhubaneswar](location)?
+    - Health alerts for [Cuttack](location)
+    - Disease surveillance in [Puri](location)
+    - Current health emergencies
+    - Outbreak notifications
+    - Disease alerts in my area
+    - Emergency health updates
+    - भुवनेश्वर में कोई बीमारी फैली है?
+    - କଟକରେ କୌଣସି ରୋଗ ବିସ୍ତାର ହେଉଛି?
+
+- intent: ask_emergency
+  examples: |
+    - Medical emergency
+    - Need urgent help
+    - Emergency contact numbers
+    - Hospital emergency
+    - Ambulance service
+    - First aid help
+    - Critical condition
+    - জরুরী সাহায্য চাই
+    - तुरंत मदद चाहिए
+    - एम्बुलेंस बुलाओ
+
+- intent: ask_medication
+  examples: |
+    - Information about [paracetamol](medication_name)
+    - Side effects of [aspirin](medication_name)
+    - How to take [insulin](medication_name)?
+    - Drug interactions of [antibiotics](medication_name)
+    - Dosage for [children](age)
+    - Medicine for [fever](symptom)
+    - [पैरासिटामोल](medication_name) की जानकारी
+    - [ଆସ୍ପିରିନ](medication_name) ର ପାର୍ଶ୍ୱ ପ୍ରଭାବ
+
+- intent: ask_doctor_appointment
+  examples: |
+    - Book doctor appointment
+    - Find [cardiologist](doctor_type) near me
+    - [Gynecologist](doctor_type) in [Bhubaneswar](location)
+    - Consult [pediatrician](doctor_type)
+    - Online doctor consultation
+    - Hospital appointment
+    - डॉक्टर की अपॉइंटमेंट बुक करें
+    - ଡାକ୍ତର ସାକ୍ଷାତ ବୁକ କର
+
+- intent: language_change
+  examples: |
+    - Change language to [odia](language_preference)
+    - Switch to [hindi](language_preference)
+    - Use [english](language_preference) language
+    - ଓଡ଼ିଆରେ କଥା ହୁଅ
+    - हिंदी में बात करो
+    - Speak in English
+
+- intent: bot_challenge
+  examples: |
+    - are you a bot?
+    - are you a human?
+    - am I talking to a bot?
+    - am I talking to a human?
+    - what are you?
+    - are you an AI?
+    - are you artificial intelligence?
+
+- intent: ask_nutrition
+  examples: |
+    - Healthy diet tips
+    - Nutrition for [children](age)
+    - Foods for [diabetes](disease) patients
+    - What to eat during [pregnancy](condition)?
+    - Iron rich foods
+    - Vitamin D sources
+    - स्वस्थ आहार क्या है?
+    - ସୁସ୍ଥ ଖାଦ୍ୟ କଣ?
+
+- intent: ask_mental_health
+  examples: |
+    - I feel depressed
+    - Anxiety management
+    - Stress relief techniques
+    - Mental health support
+    - How to handle stress?
+    - Depression symptoms
+    - मानसिक स्वास्थ्य की जानकारी
+    - ମାନସିକ ସ୍ୱାସ୍ଥ୍ୟ ସାହାୟ୍ୟ

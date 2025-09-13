@@ -1,0 +1,162 @@
+version: "3.1"
+
+stories:
+
+- story: greet and ask for language preference
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - action: utter_ask_language
+
+- story: language change to odia
+  steps:
+  - intent: language_change
+    entities:
+    - language_preference: "odia"
+  - action: action_language_change
+  - slot_was_set:
+    - user_language: "odia"
+
+- story: language change to hindi
+  steps:
+  - intent: language_change
+    entities:
+    - language_preference: "hindi"
+  - action: action_language_change
+  - slot_was_set:
+    - user_language: "hindi"
+
+- story: language change to english
+  steps:
+  - intent: language_change
+    entities:
+    - language_preference: "english"
+  - action: action_language_change
+  - slot_was_set:
+    - user_language: "english"
+
+- story: symptom inquiry
+  steps:
+  - intent: ask_symptoms
+  - action: utter_symptom_assessment
+  - action: action_symptom_checker
+
+- story: report symptoms
+  steps:
+  - intent: report_symptoms
+    entities:
+    - symptom: "fever"
+    - symptom: "cough"
+  - action: action_symptom_checker
+  - slot_was_set:
+    - reported_symptoms: ["fever", "cough"]
+
+- story: emergency situation
+  steps:
+  - intent: ask_emergency
+  - action: utter_emergency_alert
+  - action: action_emergency_response
+
+- story: disease information request
+  steps:
+  - intent: ask_disease_info
+    entities:
+    - disease: "malaria"
+  - action: action_disease_info
+
+- story: prevention information
+  steps:
+  - intent: ask_prevention
+  - action: utter_prevention_info
+  - action: action_disease_info
+
+- story: vaccination inquiry
+  steps:
+  - intent: ask_vaccination
+  - action: utter_vaccination_info
+  - action: action_vaccination_schedule
+
+- story: outbreak alerts
+  steps:
+  - intent: ask_outbreak_alerts
+    entities:
+    - location: "Bhubaneswar"
+  - action: action_outbreak_alerts
+
+- story: medication information
+  steps:
+  - intent: ask_medication
+    entities:
+    - medication_name: "paracetamol"
+  - action: action_medication_info
+
+- story: doctor appointment booking
+  steps:
+  - intent: ask_doctor_appointment
+  - action: action_appointment_booking
+
+- story: say goodbye
+  steps:
+  - intent: goodbye
+  - action: utter_goodbye
+
+- story: bot challenge
+  steps:
+  - intent: bot_challenge
+  - action: utter_iamabot
+
+- story: interactive health assessment
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: ask_symptoms
+  - action: utter_symptom_assessment
+  - intent: report_symptoms
+    entities:
+    - symptom: "fever"
+    - symptom: "headache"
+    - severity: "mild"
+  - action: action_symptom_checker
+  - intent: ask_prevention
+  - action: utter_prevention_info
+  - intent: goodbye
+  - action: utter_goodbye
+
+- story: vaccination schedule flow
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: ask_vaccination
+  - action: utter_vaccination_info
+  - intent: affirm
+  - action: action_vaccination_schedule
+  - intent: ask_doctor_appointment
+  - action: action_appointment_booking
+  - intent: goodbye
+  - action: utter_goodbye
+
+- story: outbreak alert and prevention
+  steps:
+  - intent: ask_outbreak_alerts
+    entities:
+    - location: "Cuttack"
+  - action: action_outbreak_alerts
+  - intent: ask_prevention
+  - action: action_disease_info
+  - intent: ask_vaccination
+  - action: action_vaccination_schedule
+
+- story: multilingual health query
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: language_change
+    entities:
+    - language_preference: "hindi"
+  - action: action_language_change
+  - intent: ask_disease_info
+    entities:
+    - disease: "dengue"
+  - action: action_disease_info
+  - intent: ask_prevention
+  - action: action_disease_info

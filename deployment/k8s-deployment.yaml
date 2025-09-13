@@ -1,0 +1,330 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: health-chatbot
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: health-chatbot-api
+  namespace: health-chatbot
+  labels:
+    app: health-chatbot
+    component: api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: health-chatbot
+      component: api
+  template:
+    metadata:
+      labels:
+        app: health-chatbot
+        component: api
+    spec:
+      containers:
+      - name: health-chatbot
+        image: odisha-health/ai-chatbot:latest
+        ports:
+        - containerPort: 5005
+        - containerPort: 8000
+        env:
+        - name: ENVIRONMENT
+          value: "production"
+        - name: POSTGRES_HOST
+          value: "postgres-service"
+        - name: REDIS_HOST
+          value: "redis-service"
+        - name: HEALTH_DB_API_URL
+          valueFrom:
+            secretKeyRef:
+              name: health-chatbot-secrets
+              key: health-db-api-url
+        - name: WHATSAPP_ACCESS_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: health-chatbot-secrets
+              key: whatsapp-access-token
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rasa-actions
+  namespace: health-chatbot
+  labels:
+    app: health-chatbot
+    component: actions
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: health-chatbot
+      component: actions
+  template:
+    metadata:
+      labels:
+        app: health-chatbot
+        component: actions
+    spec:
+      containers:
+      - name: rasa-actions
+        image: odisha-health/ai-chatbot-actions:latest
+        ports:
+        - containerPort: 5055
+        env:
+        - name: POSTGRES_HOST
+          value: "postgres-service"
+        - name: REDIS_HOST
+          value: "redis-service"
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+  namespace: health-chatbot
+  labels:
+    app: health-chatbot
+    component: database
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: health-chatbot
+      component: database
+  template:
+    metadata:
+      labels:
+        app: health-chatbot
+        component: database
+    spec:
+      containers:
+      - name: postgres
+        image: postgres:13
+        ports:
+        - containerPort: 5432
+        env:
+        - name: POSTGRES_DB
+          value: "health_chatbot"
+        - name: POSTGRES_USER
+          value: "chatbot_user"
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: health-chatbot-secrets
+              key: postgres-password
+        volumeMounts:
+        - name: postgres-storage
+          mountPath: /var/lib/postgresql/data
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
+      volumes:
+      - name: postgres-storage
+        persistentVolumeClaim:
+          claimName: postgres-pvc
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  namespace: health-chatbot
+  labels:
+    app: health-chatbot
+    component: cache
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: health-chatbot
+      component: cache
+  template:
+    metadata:
+      labels:
+        app: health-chatbot
+        component: cache
+    spec:
+      containers:
+      - name: redis
+        image: redis:7-alpine
+        ports:
+        - containerPort: 6379
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "100m"
+          limits:
+            memory: "512Mi"
+            cpu: "200m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: health-chatbot-service
+  namespace: health-chatbot
+spec:
+  selector:
+    app: health-chatbot
+    component: api
+  ports:
+  - name: rasa
+    port: 5005
+    targetPort: 5005
+  - name: api
+    port: 8000
+    targetPort: 8000
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rasa-actions-service
+  namespace: health-chatbot
+spec:
+  selector:
+    app: health-chatbot
+    component: actions
+  ports:
+  - port: 5055
+    targetPort: 5055
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-service
+  namespace: health-chatbot
+spec:
+  selector:
+    app: health-chatbot
+    component: database
+  ports:
+  - port: 5432
+    targetPort: 5432
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis-service
+  namespace: health-chatbot
+spec:
+  selector:
+    app: health-chatbot
+    component: cache
+  ports:
+  - port: 6379
+    targetPort: 6379
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: health-chatbot-ingress
+  namespace: health-chatbot
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+spec:
+  tls:
+  - hosts:
+    - api.odisha-health-chatbot.gov.in
+    secretName: health-chatbot-tls
+  rules:
+  - host: api.odisha-health-chatbot.gov.in
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: health-chatbot-service
+            port:
+              number: 8000
+      - path: /webhooks
+        pathType: Prefix
+        backend:
+          service:
+            name: health-chatbot-service
+            port:
+              number: 5005
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-pvc
+  namespace: health-chatbot
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: fast-ssd
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: health-chatbot-secrets
+  namespace: health-chatbot
+type: Opaque
+data:
+  postgres-password: c2VjdXJlX3Bhc3N3b3JkXzEyMw==  # base64 encoded
+  health-db-api-url: aHR0cHM6Ly9hcGkub2Rpc2hhLWhlYWx0aC5nb3YuaW4=  # base64 encoded
+  whatsapp-access-token: eW91cl93aGF0c2FwcF90b2tlbl9oZXJl  # base64 encoded
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: health-chatbot-hpa
+  namespace: health-chatbot
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: health-chatbot-api
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80

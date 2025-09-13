@@ -1,0 +1,143 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - mood_great
+  - mood_unhappy
+  - bot_challenge
+  
+  # Health-specific intents
+  - ask_symptoms
+  - ask_prevention
+  - ask_vaccination
+  - ask_disease_info
+  - ask_outbreak_alerts
+  - ask_emergency
+  - ask_medication
+  - ask_doctor_appointment
+  - ask_health_checkup
+  - ask_nutrition
+  - ask_exercise
+  - ask_mental_health
+  - report_symptoms
+  - ask_treatment
+  - ask_side_effects
+  - ask_pregnancy_care
+  - ask_child_health
+  - ask_elderly_care
+  - ask_first_aid
+  - ask_hospital_info
+  - language_change
+
+entities:
+  - symptom
+  - disease
+  - age
+  - gender
+  - location
+  - vaccine_type
+  - medication_name
+  - body_part
+  - severity
+  - duration
+  - language_preference
+  - emergency_type
+
+slots:
+  user_language:
+    type: categorical
+    values:
+      - odia
+      - hindi  
+      - english
+    mappings:
+      - type: from_entity
+        entity: language_preference
+
+  user_location:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: location
+
+  user_age:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: age
+
+  user_gender:
+    type: categorical
+    values:
+      - male
+      - female
+      - other
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: gender
+
+  reported_symptoms:
+    type: list
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: symptom
+
+responses:
+  utter_greet:
+  - text: "ନମସ୍କାର! ମୁଁ ଓଡ଼ିଶା ସ୍ୱାସ୍ଥ୍ୟ ସହାୟକ | ଆପଣଙ୍କୁ କିପରି ସାହାୟ୍ୟ କରିପାରିବି? (Hello! I'm Odisha Health Assistant. How can I help you?)"
+  - text: "Hi! I'm your health assistant for Odisha. I can help with health information, symptoms, vaccination schedules, and more. How can I assist you today?"
+
+  utter_goodbye:
+  - text: "ବିଦାୟ! ସୁସ୍ଥ ରୁହନ୍ତୁ! (Goodbye! Stay healthy!)"
+  - text: "Goodbye! Take care of your health. Feel free to ask me anytime!"
+
+  utter_iamabot:
+  - text: "I am an AI health assistant created to help the people of Odisha with health information and guidance."
+
+  utter_default:
+  - text: "I'm sorry, I didn't understand that. Can you please rephrase your question? I can help with health symptoms, disease prevention, vaccination information, and outbreak alerts."
+  
+  utter_ask_language:
+  - text: "Which language would you prefer? କେଉଁ ଭାଷାରେ କଥା ହେବା ପସନ୍ଦ କରିବେ? / आप किस भाषा में बात करना पसंद करेंगे?"
+  - buttons:
+    - title: "ଓଡ଼ିଆ (Odia)"
+      payload: '/language_change{"language_preference": "odia"}'
+    - title: "हिंदी (Hindi)"
+      payload: '/language_change{"language_preference": "hindi"}'
+    - title: "English"
+      payload: '/language_change{"language_preference": "english"}'
+
+  utter_symptom_assessment:
+  - text: "Please describe your symptoms in detail. Include when they started, how severe they are, and any other relevant information."
+
+  utter_emergency_alert:
+  - text: "⚠️ This seems like a medical emergency! Please contact emergency services immediately at 108 or visit the nearest hospital."
+
+  utter_prevention_info:
+  - text: "Here are some general prevention tips: 1) Wash hands frequently 2) Maintain social distancing 3) Eat nutritious food 4) Exercise regularly 5) Get adequate sleep"
+
+  utter_vaccination_info:
+  - text: "For vaccination information, please provide your age and location. I can help you find the nearest vaccination center and schedule."
+
+actions:
+  - action_symptom_checker
+  - action_disease_info
+  - action_outbreak_alerts
+  - action_vaccination_schedule
+  - action_emergency_response
+  - action_language_change
+  - action_health_data_query
+  - action_appointment_booking
+  - action_medication_info
+  - action_default_fallback
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
