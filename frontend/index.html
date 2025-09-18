@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DR.ai - Your Smart Health Assistant | Odisha Health Chatbot</title>
+    <meta name="description" content="AI-powered health assistant for Odisha. Get instant answers about symptoms, medicines, and health tips in Odia, Hindi, and English.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="header">
+        <nav class="nav container">
+            <div class="nav__logo">
+                <i class="fas fa-stethoscope nav__logo-icon"></i>
+                <span class="nav__logo-text">DR.ai</span>
+            </div>
+            
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item">
+                        <a href="#home" class="nav__link active-link">Home</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#about" class="nav__link">About</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#services" class="nav__link">Services</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#contact" class="nav__link">Contact</a>
+                    </li>
+                </ul>
+                <div class="nav__close" id="nav-close">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+
+            <div class="nav__toggle" id="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Home Section -->
+        <section class="home section" id="home">
+            <div class="home__container container grid">
+                <div class="home__data">
+                    <div class="home__subtitle">
+                        <i class="fas fa-robot"></i>
+                        <span>Government of Odisha Health Initiative</span>
+                    </div>
+                    <h1 class="home__title">
+                        Your Smart<br>
+                        Health Assistant
+                    </h1>
+                    <p class="home__description">
+                        Get instant medical guidance in your language. Ask about symptoms, medicines, vaccination schedules, and disease prevention. Available in Odia, Hindi, and English.
+                    </p>
+
+                    <!-- Chat Input -->
+                    <div class="home__chat-input">
+                        <div class="chat-input-container">
+                            <input type="text" placeholder="Ask about symptoms, medicines, vaccination..." class="chat-input" id="chatInput">
+                            <button class="voice-btn" id="voiceBtn">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            <button class="send-btn" id="sendBtn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Action Buttons -->
+                    <div class="home__buttons">
+                        <button class="btn btn--primary" data-action="symptoms">
+                            <i class="fas fa-stethoscope"></i>
+                            Check Symptoms
+                        </button>
+                        <button class="btn btn--secondary" data-action="tips">
+                            <i class="fas fa-apple-alt"></i>
+                            Get Health Tips
+                        </button>
+                        <button class="btn btn--tertiary" data-action="medicine">
+                            <i class="fas fa-pills"></i>
+                            Find Medicine Info
+                        </button>
+                    </div>
+
+                    <!-- Language Selection -->
+                    <div class="language-selector">
+                        <span class="language-label">Choose Language:</span>
+                        <div class="language-buttons">
+                            <button class="lang-btn active" data-lang="en">English</button>
+                            <button class="lang-btn" data-lang="hi">हिंदी</button>
+                            <button class="lang-btn" data-lang="or">ଓଡ଼ିଆ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="home__images">
+                    <!-- Robot Doctor -->
+                    <div class="robot-doctor">
+                        <div class="robot-head">
+                            <div class="robot-face">
+                                <div class="robot-eye left"></div>
+                                <div class="robot-eye right"></div>
+                                <div class="robot-mouth"></div>
+                            </div>
+                        </div>
+                        <div class="robot-body">
+                            <div class="stethoscope">
+                                <div class="stethoscope-tube"></div>
+                                <div class="stethoscope-head"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Patient -->
+                    <div class="patient-avatar">
+                        <div class="patient-head"></div>
+                        <div class="patient-body"></div>
+                        <div class="patient-arm"></div>
+                    </div>
+
+                    <!-- Medical Icons -->
+                    <div class="medical-icons">
+                        <div class="medical-icon dna">
+                            <i class="fas fa-dna"></i>
+                        </div>
+                        <div class="medical-icon heart">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <div class="medical-icon pill">
+                            <i class="fas fa-capsules"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chat Modal -->
+        <div class="chat-modal" id="chatModal">
+            <div class="chat-modal__content">
+                <div class="chat-modal__header">
+                    <h3>DR.ai Health Assistant</h3>
+                    <button class="chat-modal__close" id="chatModalClose">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="chat-modal__body" id="chatModalBody">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="chat-message bot-message">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <p>ନମସ୍କାର! ମୁଁ ଓଡ଼ିଶା ସ୍ୱାସ୍ଥ୍ୟ ସହାୟକ | ଆପଣଙ୍କୁ କିପରି ସାହାୟ୍ୟ କରିପାରିବି?</p>
+                                <p><em>Hello! I'm your Odisha Health Assistant. How can I help you today?</em></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" placeholder="Type your health question..." class="chat-modal-input" id="chatModalInput">
+                        <button class="chat-send-btn" id="chatModalSend">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <section class="features section" id="services">
+            <div class="container">
+                <h2 class="section__title">Our Health Services</h2>
+                <p class="section__subtitle">Comprehensive AI-powered healthcare assistance for rural and urban Odisha</p>
+                
+                <div class="features__container grid">
+                    <div class="feature__card">
+                        <div class="feature__icon">
+                            <i class="fas fa-diagnoses"></i>
+                        </div>
+                        <h3 class="feature__title">Symptom Checker</h3>
+                        <p class="feature__description">AI-powered assessment of your symptoms with severity detection and emergency alerts</p>
+                    </div>
+
+                    <div class="feature__card">
+                        <div class="feature__icon">
+                            <i class="fas fa-syringe"></i>
+                        </div>
+                        <h3 class="feature__title">Vaccination Schedule</h3>
+                        <p class="feature__description">Personalized vaccination reminders and nearby vaccination center information</p>
+                    </div>
+
+                    <div class="feature__card">
+                        <div class="feature__icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3 class="feature__title">Disease Alerts</h3>
+                        <p class="feature__description">Real-time disease outbreak notifications integrated with government health databases</p>
+                    </div>
+
+                    <div class="feature__card">
+                        <div class="feature__icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <h3 class="feature__title">Medicine Information</h3>
+                        <p class="feature__description">Comprehensive drug information, dosages, and potential side effects</p>
+                    </div>
+
+                    <div class="feature__card">
+                        <div class="feature__icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <h3 class="feature__title">Multilingual Support</h3>
+                        <p class="feature__description">Available in Odia, Hindi, and English for maximum accessibility</p>
+                    </div>
+
+                    <div class="feature__card">
+                        <div class="feature__icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h3 class="feature__title">Emergency Response</h3>
+                        <p class="feature__description">Instant access to emergency contacts and nearest healthcare facilities</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about section" id="about">
+            <div class="container">
+                <div class="about__container grid">
+                    <div class="about__data">
+                        <h2 class="section__title">About DR.ai</h2>
+                        <p class="about__description">
+                            DR.ai is an initiative by the Government of Odisha's Electronics & IT Department to provide accessible healthcare information to rural and semi-urban populations. Our AI-powered chatbot helps bridge the gap between healthcare knowledge and the communities that need it most.
+                        </p>
+                        <div class="about__stats">
+                            <div class="stat">
+                                <h3>80%</h3>
+                                <p>Query Accuracy</p>
+                            </div>
+                            <div class="stat">
+                                <h3>3</h3>
+                                <p>Languages Supported</p>
+                            </div>
+                            <div class="stat">
+                                <h3>24/7</h3>
+                                <p>Always Available</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about__image">
+                        <div class="about__blob">
+                            <div class="about__icon">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__info">
+                    <div class="footer__logo">
+                        <i class="fas fa-stethoscope"></i>
+                        <span>DR.ai</span>
+                    </div>
+                    <p class="footer__description">
+                        Government of Odisha - Electronics & IT Department<br>
+                        AI-Driven Public Health Chatbot Initiative
+                    </p>
+                </div>
+                <div class="footer__disclaimer">
+                    <p><i class="fas fa-info-circle"></i> Not a substitute for professional medical advice</p>
+                    <p><strong>Emergency:</strong> Call 108 | <strong>Health Helpline:</strong> Call 104</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
